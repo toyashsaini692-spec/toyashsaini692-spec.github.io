@@ -23,15 +23,18 @@ header {
   align-items: center;
   padding: 15px 8%;
   background: #1e293b;
+  z-index: 100;
 }
 
 nav a {
   margin-left: 20px;
   color: #e2e8f0;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
   color: #38bdf8;
 }
 
@@ -68,6 +71,13 @@ section a {
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
+  display: inline-block;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: #0ea5e9;
+  transform: translateY(-2px);
 }
 
 section .btn {
@@ -85,6 +95,12 @@ section .btn {
   padding: 8px 18px;
   border: 1px solid #38bdf8;
   border-radius: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+#skills li:hover {
+  background: #38bdf8;
+  color: #0f172a;
 }
 
 .card {
@@ -92,11 +108,18 @@ section .btn {
   padding: 24px;
   margin-bottom: 20px;
   border-radius: 12px;
-  transition: transform 0.3s;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 500;
 }
 
 footer {
@@ -104,6 +127,7 @@ footer {
   padding: 20px;
   background: #1e293b;
 }
+
 @media (max-width: 600px) {
   header {
     flex-direction: column;
